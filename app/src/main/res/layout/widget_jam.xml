@@ -1,0 +1,681 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="6dp">
+
+    <!-- Baris utama: bar samping kiri, kolom tengah, bar samping kanan -->
+    <LinearLayout
+        android:id="@+id/main"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal">
+
+    <!-- Stopwatch: posisi kiri, bentuk horizontal (tersembunyi bawaan) -->
+    <FrameLayout
+        android:id="@+id/sw_wrap_lh"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:paddingRight="4dp"
+        android:visibility="gone">
+
+        <!-- Latar penuh: tampil hanya pada panjang bar manual -->
+        <FrameLayout
+            android:id="@+id/sw_bg_lh"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/row_bg"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/sw_row_lh"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:background="@drawable/row_bg"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:padding="8dp">
+
+            <Chronometer
+                android:id="@+id/sw_time_lh"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:text="00:00"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp" />
+
+            <FrameLayout
+                android:id="@+id/sp1_lh"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingLeft="7dp"
+                android:paddingRight="7dp" />
+
+            <TextView
+                android:id="@+id/btn_start_lh"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/btn_bg"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:paddingLeft="12dp"
+                android:paddingTop="8dp"
+                android:paddingRight="12dp"
+                android:paddingBottom="8dp"
+                android:text="Start"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp" />
+
+            <FrameLayout
+                android:id="@+id/sp2_lh"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingLeft="3dp"
+                android:paddingRight="3dp" />
+
+            <TextView
+                android:id="@+id/btn_reset_lh"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/btn_bg"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:paddingLeft="12dp"
+                android:paddingTop="8dp"
+                android:paddingRight="12dp"
+                android:paddingBottom="8dp"
+                android:text="Reset"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Stopwatch: posisi kiri, bentuk vertikal (tersembunyi bawaan) -->
+    <FrameLayout
+        android:id="@+id/sw_wrap_lv"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:paddingRight="4dp"
+        android:visibility="gone">
+
+        <!-- Latar penuh: tampil hanya pada panjang bar manual -->
+        <FrameLayout
+            android:id="@+id/sw_bg_lv"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/row_bg"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/sw_row_lv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:background="@drawable/row_bg"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="8dp">
+
+            <Chronometer
+                android:id="@+id/sw_time_lv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:text="00:00"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp" />
+
+            <FrameLayout
+                android:id="@+id/sp1_lv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp" />
+
+            <TextView
+                android:id="@+id/btn_start_lv"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/btn_bg"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:paddingLeft="12dp"
+                android:paddingTop="8dp"
+                android:paddingRight="12dp"
+                android:paddingBottom="8dp"
+                android:text="Start"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp" />
+
+            <FrameLayout
+                android:id="@+id/sp2_lv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingTop="3dp"
+                android:paddingBottom="3dp" />
+
+            <TextView
+                android:id="@+id/btn_reset_lv"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/btn_bg"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:paddingLeft="12dp"
+                android:paddingTop="8dp"
+                android:paddingRight="12dp"
+                android:paddingBottom="8dp"
+                android:text="Reset"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Kolom tengah: wajah jam, dan stopwatch posisi bawah -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <!-- Area wajah jam: gambar + teks di atasnya -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <ImageView
+                android:id="@+id/face"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@null"
+                android:scaleType="fitCenter" />
+
+            <!-- Teks di atas wajah jam. Posisi naik/turun diatur lewat padding dari pengaturan. -->
+            <LinearLayout
+                android:id="@+id/overlay"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextClock
+                    android:id="@+id/digital"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:format12Hour="HH:mm:ss"
+                    android:format24Hour="HH:mm:ss"
+                    android:shadowColor="#CC000000"
+                    android:shadowRadius="3"
+                    android:textColor="#FFFFFF"
+                    android:textSize="17sp"
+                    android:visibility="visible" />
+
+                <TextView
+                    android:id="@+id/date"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:maxLines="1"
+                    android:shadowColor="#CC000000"
+                    android:shadowRadius="3"
+                    android:textColor="#FFFFFF"
+                    android:textSize="11sp"
+                    android:visibility="visible" />
+
+                <LinearLayout
+                    android:id="@+id/batt_box_in"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:visibility="visible">
+
+                    <ImageView
+                        android:id="@+id/ring_in"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@null"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/battery"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
+                        android:maxLines="1"
+                        android:shadowColor="#CC000000"
+                        android:shadowRadius="3"
+                        android:textColor="#FFFFFF"
+                        android:textSize="11sp"
+                        android:visibility="visible" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Kotak tetap 32dp; ukuran ikon diatur lewat padding agar ikut skala -->
+            <ImageView
+                android:id="@+id/btn_settings"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_gravity="top|end"
+                android:alpha="0.5"
+                android:contentDescription="@null"
+                android:padding="6dp"
+                android:src="@drawable/ic_gear" />
+        </FrameLayout>
+
+    <!-- Baris info tetap di atas stopwatch: jam digital di atas tanggal (kiri), baterai di kanan. Lebar mengikuti stopwatch. -->
+    <LinearLayout
+        android:id="@+id/info_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingTop="2dp"
+        android:paddingBottom="2dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/info_left"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextClock
+                android:id="@+id/digital_r"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:format12Hour="HH:mm:ss"
+                android:format24Hour="HH:mm:ss"
+                android:shadowColor="#CC000000"
+                android:shadowRadius="3"
+                android:textColor="#FFFFFF"
+                android:textSize="17sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/date_r"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:maxLines="1"
+                android:shadowColor="#CC000000"
+                android:shadowRadius="3"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/batt_box_r"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/ring_r"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@null"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/batt_r"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:maxLines="1"
+                android:shadowColor="#CC000000"
+                android:shadowRadius="3"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp"
+                android:visibility="visible" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Stopwatch: posisi bawah, bentuk horizontal (tersembunyi bawaan) -->
+    <FrameLayout
+        android:id="@+id/sw_wrap_bh"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="4dp"
+        android:visibility="gone">
+
+        <!-- Latar penuh: tampil hanya pada panjang bar manual -->
+        <FrameLayout
+            android:id="@+id/sw_bg_bh"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/row_bg"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/sw_row_bh"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:background="@drawable/row_bg"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:padding="8dp">
+
+            <Chronometer
+                android:id="@+id/sw_time_bh"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:text="00:00"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp" />
+
+            <FrameLayout
+                android:id="@+id/sp1_bh"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingLeft="7dp"
+                android:paddingRight="7dp" />
+
+            <TextView
+                android:id="@+id/btn_start_bh"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/btn_bg"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:paddingLeft="12dp"
+                android:paddingTop="8dp"
+                android:paddingRight="12dp"
+                android:paddingBottom="8dp"
+                android:text="Start"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp" />
+
+            <FrameLayout
+                android:id="@+id/sp2_bh"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingLeft="3dp"
+                android:paddingRight="3dp" />
+
+            <TextView
+                android:id="@+id/btn_reset_bh"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/btn_bg"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:paddingLeft="12dp"
+                android:paddingTop="8dp"
+                android:paddingRight="12dp"
+                android:paddingBottom="8dp"
+                android:text="Reset"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Stopwatch: posisi bawah, bentuk vertikal (tersembunyi bawaan) -->
+    <FrameLayout
+        android:id="@+id/sw_wrap_bv"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="4dp"
+        android:visibility="gone">
+
+        <!-- Latar penuh: tampil hanya pada panjang bar manual -->
+        <FrameLayout
+            android:id="@+id/sw_bg_bv"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/row_bg"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/sw_row_bv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:background="@drawable/row_bg"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="8dp">
+
+            <Chronometer
+                android:id="@+id/sw_time_bv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:text="00:00"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp" />
+
+            <FrameLayout
+                android:id="@+id/sp1_bv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp" />
+
+            <TextView
+                android:id="@+id/btn_start_bv"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/btn_bg"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:paddingLeft="12dp"
+                android:paddingTop="8dp"
+                android:paddingRight="12dp"
+                android:paddingBottom="8dp"
+                android:text="Start"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp" />
+
+            <FrameLayout
+                android:id="@+id/sp2_bv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingTop="3dp"
+                android:paddingBottom="3dp" />
+
+            <TextView
+                android:id="@+id/btn_reset_bv"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/btn_bg"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:paddingLeft="12dp"
+                android:paddingTop="8dp"
+                android:paddingRight="12dp"
+                android:paddingBottom="8dp"
+                android:text="Reset"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </FrameLayout>
+    </LinearLayout>
+
+    <!-- Stopwatch: posisi kanan, bentuk horizontal (tersembunyi bawaan) -->
+    <FrameLayout
+        android:id="@+id/sw_wrap_rh"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:paddingLeft="4dp"
+        android:visibility="gone">
+
+        <!-- Latar penuh: tampil hanya pada panjang bar manual -->
+        <FrameLayout
+            android:id="@+id/sw_bg_rh"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/row_bg"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/sw_row_rh"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:background="@drawable/row_bg"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:padding="8dp">
+
+            <Chronometer
+                android:id="@+id/sw_time_rh"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:text="00:00"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp" />
+
+            <FrameLayout
+                android:id="@+id/sp1_rh"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingLeft="7dp"
+                android:paddingRight="7dp" />
+
+            <TextView
+                android:id="@+id/btn_start_rh"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/btn_bg"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:paddingLeft="12dp"
+                android:paddingTop="8dp"
+                android:paddingRight="12dp"
+                android:paddingBottom="8dp"
+                android:text="Start"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp" />
+
+            <FrameLayout
+                android:id="@+id/sp2_rh"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingLeft="3dp"
+                android:paddingRight="3dp" />
+
+            <TextView
+                android:id="@+id/btn_reset_rh"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/btn_bg"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:paddingLeft="12dp"
+                android:paddingTop="8dp"
+                android:paddingRight="12dp"
+                android:paddingBottom="8dp"
+                android:text="Reset"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Stopwatch: posisi kanan, bentuk vertikal (tersembunyi bawaan) -->
+    <FrameLayout
+        android:id="@+id/sw_wrap_rv"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:paddingLeft="4dp"
+        android:visibility="gone">
+
+        <!-- Latar penuh: tampil hanya pada panjang bar manual -->
+        <FrameLayout
+            android:id="@+id/sw_bg_rv"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/row_bg"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/sw_row_rv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:background="@drawable/row_bg"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="8dp">
+
+            <Chronometer
+                android:id="@+id/sw_time_rv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:text="00:00"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp" />
+
+            <FrameLayout
+                android:id="@+id/sp1_rv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp" />
+
+            <TextView
+                android:id="@+id/btn_start_rv"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/btn_bg"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:paddingLeft="12dp"
+                android:paddingTop="8dp"
+                android:paddingRight="12dp"
+                android:paddingBottom="8dp"
+                android:text="Start"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp" />
+
+            <FrameLayout
+                android:id="@+id/sp2_rv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingTop="3dp"
+                android:paddingBottom="3dp" />
+
+            <TextView
+                android:id="@+id/btn_reset_rv"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/btn_bg"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:paddingLeft="12dp"
+                android:paddingTop="8dp"
+                android:paddingRight="12dp"
+                android:paddingBottom="8dp"
+                android:text="Reset"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </FrameLayout>
+    </LinearLayout>
+</LinearLayout>
